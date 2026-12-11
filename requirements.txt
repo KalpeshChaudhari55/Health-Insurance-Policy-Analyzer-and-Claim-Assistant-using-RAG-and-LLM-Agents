@@ -1,0 +1,11 @@
+langchain>=1.0
+langchain-core
+langchain-community
+langchain-openai
+faiss-cpu
+Flask
+pypdf
+python-dotenv
+pydantic
+pytest
+reportlab

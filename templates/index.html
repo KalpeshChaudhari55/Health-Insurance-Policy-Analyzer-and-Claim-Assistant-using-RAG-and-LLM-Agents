@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Health Policy Analyzer</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Health Policy Analyzer</h1>
+    <p>Find and understand what your health insurance policy says.</p>
+  </header>
+  <main>
+    <aside>
+      <section>
+        <h2>Your policies</h2>
+        <p class="muted">Upload your policy to get started. Your file is stored by this app for analysis.</p>
+        <div id="policies"></div>
+        <label class="upload">Upload policy (PDF, TXT, or MD)
+          <input id="file" type="file" accept=".pdf,.txt,.md">
+        </label>
+        <p id="upload-message" class="muted" aria-live="polite"></p>
+      </section>
+      <section>
+        <h2>Example questions</h2>
+        <div class="chips">
+          <button type="button">Is LASIK surgery covered?</button>
+          <button type="button">What documents are needed for reimbursement?</button>
+          <button type="button">Is knee replacement covered?</button>
+        </div>
+      </section>
+      <section class="process-card">
+        <h2>How this works</h2>
+        <ol>
+          <li>Upload your policy document.</li>
+          <li>Ask a question. Add dates or claim details if they matter.</li>
+          <li>The app searches the policy and checks relevant wording.</li>
+          <li>Read the plain-language summary and open the cited passage and page to verify it.</li>
+        </ol>
+        <p class="muted">The insurer makes the final decision on a claim.</p>
+      </section>
+    </aside>
+    <section class="main">
+      <label for="question">What would you like to know?</label>
+      <textarea id="question" maxlength="2000" placeholder="For example: Is this treatment covered under my policy?"></textarea>
+      <details>
+        <summary>Optional claim details</summary>
+        <p class="muted">These details can help check waiting periods and exceptions.</p>
+        <div class="fields">
+          <label>Policy start date <input id="start" type="date"></label>
+          <label>Treatment date <input id="date" type="date"></label>
+          <label>Claim type
+            <select id="type"><option value="">Not specified</option><option>cashless</option><option>reimbursement</option></select>
+          </label>
+          <label><input id="accident" type="checkbox"> Related to an accident</label>
+          <label><input id="pre" type="checkbox"> Related to a pre-existing condition</label>
+        </div>
+      </details>
+      <button id="analyze" class="primary" disabled>Analyze policy</button>
+      <div id="result" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
